@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQLLI SHAHAR 3D — Transport va Harakat Boshqaruvi</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <aside class="panel left-panel">
+    <div class="brand">
+      <div class="logo">3D</div>
+      <div>
+        <h1>AQLLI SHAHAR</h1>
+        <span>TRAFFIC &amp; CITY CONTROL</span>
+      </div>
+    </div>
+
+    <div class="group-title">KAMERA REJIMLARI</div>
+    <div class="btn-grid">
+      <button class="chip active" data-cam="drone">Dron</button>
+      <button class="chip" data-cam="cctv">CCTV</button>
+      <button class="chip" data-cam="bus">Avtobus</button>
+      <button class="chip" data-cam="free">Erkin (WASD)</button>
+    </div>
+
+    <div class="group-title">SVETOFOR BOSHQARUVI</div>
+    <div class="btn-grid">
+      <button class="chip active" data-light="auto">Avto</button>
+      <button class="chip" data-light="ns">Shim-Jan yashil</button>
+      <button class="chip" data-light="ew">Sharq-G'arb yashil</button>
+      <button class="chip" data-light="stop">Hammasi qizil</button>
+    </div>
+
+    <div class="group-title">VAQT VA OB-HAVO</div>
+    <div class="btn-grid-3">
+      <button class="chip active" data-time="day">Kunduz</button>
+      <button class="chip" data-time="sunset">Shom</button>
+      <button class="chip" data-time="night">Tun</button>
+    </div>
+    <div class="btn-grid-3 mt-6">
+      <button class="chip active" data-weather="clear">Ochiq</button>
+      <button class="chip" data-weather="rain">Yomg'ir</button>
+      <button class="chip" data-weather="fog">Tuman</button>
+    </div>
+
+    <div class="telemetry">
+      <div><span>FAOL TRANSPORT</span><strong id="stat-cars">12 ta</strong></div>
+      <div><span>PIYODALAR</span><strong id="stat-peds">12 ta</strong></div>
+      <div><span>SVETOFOR HOLATI</span><strong id="stat-light">Shim-Jan YASHIL</strong></div>
+      <div><span>DRON BALANDLIGI</span><strong id="stat-alt">28.0 m</strong></div>
+      <div class="span-2"><span>OB-HAVO</span><strong id="stat-weather">Ochiq havo</strong></div>
+    </div>
+  </aside>
+
+  <aside class="panel right-panel">
+    <div class="group-title">SHAHAR RADARI</div>
+    <canvas id="radar" width="196" height="196"></canvas>
+    <div class="legend">
+      <span><i style="background:#10b981"></i>Avtobus</span>
+      <span><i style="background:#38bdf8"></i>Mashina</span>
+      <span><i style="background:#facc15"></i>Piyoda</span>
+    </div>
+    <p class="hint">Erkin rejimda: ekranni bosing, <b>WASD</b> bilan yuring, <b>Shift</b> bilan tezlashtiring.</p>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
